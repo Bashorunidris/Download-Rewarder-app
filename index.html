@@ -23,6 +23,17 @@
       font-size: 20px;
       color: #333;
     }
+    #cancelBtn {
+      margin-top: 20px;
+      padding: 10px 18px;
+      font-size: 16px;
+      background: #ff4444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -32,30 +43,50 @@
   <!-- Title -->
   <h1>Rewarder App Download</h1>
   <p id="msg">Detecting device... Please wait 10 seconds.</p>
+  
+  <!-- Cancel button -->
+  <button id="cancelBtn">Cancel Download (I already have the app)</button>
 
   <script>
     // Detect device type
     const isAndroid = /android/i.test(navigator.userAgent);
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     const msg = document.getElementById("msg");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    let cancelled = false; // track if user cancels
+
+    // Show cancel button immediately
+    cancelBtn.style.display = "inline-block";
+
+    cancelBtn.addEventListener("click", () => {
+      cancelled = true;
+      clearInterval(timer);
+      msg.textContent = "✅ Download cancelled. You already have the app.";
+      cancelBtn.style.display = "none";
+    });
 
     // Countdown timer
     let seconds = 10;
     const timer = setInterval(() => {
+      if (cancelled) return; // stop everything if cancelled
+
       seconds--;
       if (seconds > 0) {
         msg.textContent = `Detected: ${isAndroid ? "Android" : isIOS ? "iPhone/iPad" : "Other"} device. Redirecting in ${seconds} seconds...`;
       } else {
         clearInterval(timer);
 
-        if (isAndroid) {
-          window.location.href =' https://www.mediafire.com/file/imqsz7b9smqo6jf/Download+Rewarder+App.apk/file'; 
-        } else if (isIOS) {
-          alert("⚠️ iPhone users cannot install APK.\n\nPlease Use Do not use bank transfer for payment and contact +234 8029941678 for any problem .");
-          window.location.href = "https://rewarder.site";
-        } else {
-          msg.textContent = "Device not recognized. Redirecting to Rewarder site...";
-          window.location.href = "https://rewarder.site";
+        if (!cancelled) {
+          if (isAndroid) {
+            window.location.href = "https://www.mediafire.com/file/imqsz7b9smqo6jf/Download+Rewarder+App.apk/file"; 
+          } else if (isIOS) {
+            alert("⚠️ iPhone users cannot install APK.\n\nPlease Use Do not use bank transfer for payment and contact +234 8029941678 for any problem .");
+            window.location.href = "https://rewarder.site";
+          } else {
+            msg.textContent = "Device not recognized. Redirecting to Rewarder site...";
+            window.location.href = "https://rewarder.site";
+          }
         }
       }
     }, 1000);
