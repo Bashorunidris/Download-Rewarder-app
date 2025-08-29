@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewarder App Download</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      text-align: center;
+      padding: 40px;
+    }
+    img {
+      width: 120px;
+      height: auto;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    #msg {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Logo -->
+  <img src="https://i.ibb.co/3Yk0sMhk/IMG-20250803-WA0011.jpg" alt="Rewarder Logo">
+
+  <!-- Title -->
+  <h1>Rewarder App Download</h1>
+  <p id="msg">Detecting device... Please wait 10 seconds.</p>
+
+  <script>
+    // Detect device type
+    const isAndroid = /android/i.test(navigator.userAgent);
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const msg = document.getElementById("msg");
+
+    // Countdown timer
+    let seconds = 10;
+    const timer = setInterval(() => {
+      seconds--;
+      if (seconds > 0) {
+        msg.textContent = `Detected: ${isAndroid ? "Android" : isIOS ? "iPhone/iPad" : "Other"} device. Redirecting in ${seconds} seconds...`;
+      } else {
+        clearInterval(timer);
+
+        if (isAndroid) {
+          window.location.href =' https://www.mediafire.com/file/imqsz7b9smqo6jf/Download+Rewarder+App.apk/file'; 
+        } else if (isIOS) {
+          alert("⚠️ iPhone users cannot install APK.\n\nPlease Use Do not use bank transfer for payment and contact +234 8029941678 for any problem .");
+          window.location.href = "https://rewarder.site";
+        } else {
+          msg.textContent = "Device not recognized. Redirecting to Rewarder site...";
+          window.location.href = "https://rewarder.site";
+        }
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
